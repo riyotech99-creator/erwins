@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our 2nd Anniversary — Happy Moments Together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Happy 2nd Anniversary</p>
+            <h1 class="hero-title">Riyo & Cumi</h1>
+            <p class="hero-date">Dua Tahun Mengukir Cerita Bersama</p>
+            <div class="counter-container">
+                <div class="counter-box"><span id="days" class="counter-number">00</span><span class="counter-label">Hari</span></div>
+                <div class="counter-box"><span id="hours" class="counter-number">00</span><span class="counter-label">Jam</span></div>
+                <div class="counter-box"><span id="minutes" class="counter-number">00</span><span class="counter-label">Menit</span></div>
+                <div class="counter-box"><span id="seconds" class="counter-number">00</span><span class="counter-label">Detik</span></div>
+            </div>
+            <a href="#trail-section" class="scroll-btn">Mulai Petualangan &darr;</a>
+        </div>
+    </header>
+
+    <section id="trail-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Galeri Jejak Petualangan</h2>
+                <p class="section-desc">Klik setiap titik pos perjalanan di bawah untuk membuka ruang pameran memori dan cerita kita.</p>
+            </div>
+            <div class="trail-layout">
+                <div class="trail-map">
+                    <div class="trail-line"></div>
+                    <div class="trail-node active" data-target="pos1" onclick="switchGallery('pos1')"><div class="node-dot">1</div><div class="node-info"><h4>Pos 1: Langkah Pertama</h4><p>Awal mula cerita kita terikat</p></div></div>
+                    <div class="trail-node" data-target="pos2" onclick="switchGallery('pos2')"><div class="node-dot">2</div><div class="node-info"><h4>Pos 2: Janji Suci</h4><p>Hari sakral pernikahan kita</p></div></div>
+                    <div class="trail-node" data-target="pos3" onclick="switchGallery('pos3')"><div class="node-dot">3</div><div class="node-info"><h4>Pos 3: Petualangan & Alam</h4><p>Mengeksplorasi keindahan bersama</p></div></div>
+                    <div class="trail-node" data-target="pos4" onclick="switchGallery('pos4')"><div class="node-dot">4</div><div class="node-info"><h4>Pos 4: Hangatnya Rumah</h4><p>Rutinitas kecil, kopi, dan tawa</p></div></div>
+                </div>
+                <div class="gallery-frame">
+                    <div class="gallery-inner">
+                        <div id="pos1" class="gallery-content active"><div class="artwork-placeholder"><span class="canvas-tag">Foto #01</span><div class="mock-image image-1"></div></div><h3 class="artwork-title">Pertemuan & Awal Cerita</h3><p class="artwork-desc">Seperti kanvas kosong yang perlahan terisi warna indah. Setiap obrolan kecil, pesan singkat, dan momen canggung di awal menjadi fondasi kokoh untuk perjalanan luar biasa yang kita jalani sampai hari ini.</p></div>
+                        <div id="pos2" class="gallery-content"><div class="artwork-placeholder"><span class="canvas-tag">Foto #02</span><div class="mock-image image-2"></div></div><h3 class="artwork-title">The Wedding Day</h3><p class="artwork-desc">Momen sakral saat dua pasang mata dan hati berjanji di hadapan dunia. Kamu terlihat begitu anggun, dan hari itu menjadi gerbang resmi pembuka petualangan seumur hidup kita bersama.</p></div>
+                        <div id="pos3" class="gallery-content"><div class="artwork-placeholder"><span class="canvas-tag">Foto #03</span><div class="mock-image image-3"></div></div><h3 class="artwork-title">Menyatu dengan Alam</h3><p class="artwork-desc">Dari dinginnya angin pegunungan, segarnya udara taman kota, hingga perbincangan seru di atas motor. Alam selalu punya cara romantis untuk merayakan kebersamaan kita yang penuh petualangan bebas.</p></div>
+                        <div id="pos4" class="gallery-content"><div class="artwork-placeholder"><span class="canvas-tag">Foto #04</span><div class="mock-image image-4"></div></div><h3 class="artwork-title">Secangkir Kopi & Rumah kita</h3><p class="artwork-desc">Kebaikan dan cinta terbaik seringkali hadir dalam kesederhanaan. Menikmati makanan favorit di malam hari, aroma kopi hangat di pagi hari, serta sandaran nyaman setelah hari yang panjang dan melelahkan.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="game-section" class="section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Game Cocok-Cocokan Gambar</h2>
+                <p class="section-desc">Selesaikan game memori interaktif ini dengan mencocokkan simbol-simbol kenangan kita untuk membuka kotak surat rahasia!</p>
+            </div>
+            <div class="game-wrapper">
+                <div class="game-stats">
+                    <div>Status: <span id="game-status">Menunggu Dimulai...</span></div>
+                    <div>Langkah: <span id="game-moves">0</span></div>
+                </div>
+                <div class="memory-game" id="memory-game"></div>
+                <div class="game-control"><button class="btn" onclick="resetGame()">Reset Game</button></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="letters-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Surat untuk Istriku</h2>
+                <p class="section-desc">Kumpulan pesan tulus dari lubuk hati terdalam, ditulis khusus untuk merayakan setiap detik kebersamaan kita.</p>
+            </div>
+            <div id="letters-lock" class="letters-lock-overlay">
+                <div class="lock-box">
+                    <span class="lock-icon">🔒</span>
+                    <h3>Ruang Surat Terkunci</h3>
+                    <p>Selesaikan "Game Cocok-Cocokan Gambar" di atas terlebih dahulu untuk membuka dan membaca surat-surat manis ini!</p>
+                </div>
+            </div>
+            <div class="letters-layout" id="letters-content-wrapper" style="opacity: 0.15; pointer-events: none; transition: all 0.5s ease;">
+                <div class="letter-tabs">
+                    <button class="tab-btn active" onclick="openLetter(event, 'surat1')">Tahun Pertama</button>
+                    <button class="tab-btn" onclick="openLetter(event, 'surat2')">Tahun Kedua</button>
+                    <button class="tab-btn" onclick="openLetter(event, 'surat-rahasia')">🎁 Hadiah Spesial</button>
+                </div>
+                <div class="letter-display">
+                    <div id="surat1" class="letter-inner active"><div class="letter-paper"><p class="letter-date">Juli 2025</p><p>Halo Sayang,</p><p>Tidak terasa satu tahun pertama pernikahan kita berjalan begitu cepat. Melewati masa adaptasi, menyatukan dua kepala, dan belajar memahami kebiasaan-kebiasaan kecil masing-masing.</p><p>Terima kasih ya sudah menjadi teman berbagi cerita yang luar biasa, sabar menghadapi segala kurangku, dan selalu menyajikan kehangatan di rumah kecil kita. Tahun pertama ini adalah fondasi indah bagi masa depan kita.</p><p class="letter-signature">Dengan cinta,<br>Suamimu</p></div></div>
+                    <div id="surat2" class="letter-inner"><div class="letter-paper"><p class="letter-date">Juli 2026</p><p>Istriku tercinta,</p><p>Hari ini tepat dua tahun kita berjalan beriringan sebagai suami istri. Di tahun kedua ini, rasa sayang dan kagumku kepadamu justru semakin tumbuh berkali-kali lipat.</p><p>Kita telah melewati banyak dinamika, mendukung mimpi satu sama lain, bekerja keras, belajar hal baru, dan tetap menyempatkan waktu untuk bertualang bersama mencari udara segar. Terima kasih sudah terus bertahan, tersenyum, dan menjadi jangkar terbaik dalam hidupku. Selamat hari jadi yang ke-2, Sayang. Mari kita rancang tahun-tahun berikutnya dengan lebih banyak tawa.</p><p class="letter-signature">Selamanya milikmu,<br>Suamimu</p></div></div>
+                    <div id="surat-rahasia" class="letter-inner"><div class="letter-paper special-paper"><p class="letter-date">Kupon Hadiah Anniversary 🎉</p><h3>Kupon Spesial Untukmu!</h3><p>Selamat karena kamu sudah memenangkan permainan memori dan berhasil membuka halaman rahasia ini! Sebagai hadiahnya, kamu berhak menukarkan kupon digital ini kepada suami tercinta:</p><div class="voucher-box"><div class="voucher-card"><h4>🎫 KUPON BEBAS REQUES MAKAN SEPUASNYA</h4><p>Berlaku untuk 1x seharian penuh kulineran atau makan menu favoritmu (seperti Burger King atau Ayam Kalasan) tanpa batasan!</p></div><div class="voucher-card"><h4>🏍️ KUPON JALAN-JALAN / PIKNIK SANTAI</h4><p>Voucher khusus untuk agenda motoran atau jalan-jalan santai ke tempat sejuk (Tebet Eco Park atau lainnya) pilihanmu akhir pekan ini!</p></div></div><p style="text-align: center; font-style: italic; margin-top: 20px;">Silakan screenshot halaman ini dan kirimkan ke WhatsApp suamimu untuk klaim! 😉</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 Crafted with &hearts; for Our Forever Journey.</p></footer>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
